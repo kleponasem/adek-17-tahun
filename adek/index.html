@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>for adek</title>
+
+<style>
+body {
+    background: black;
+    color: white;
+    font-family: monospace;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 10px 18px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+#container {
+    max-width: 600px;
+    margin: auto;
+}
+
+#text {
+    margin-top: 30px;
+    min-height: 120px;
+    line-height: 1.7;
+}
+
+.nav {
+    margin-top: 20px;
+    opacity: 0.7;
+}
+
+/* FINAL PAGE */
+#finalPage {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <h2>happy birthday, adek, anak baik anak manis anak pinter.</h2>
+    <p>choose something.</p>
+
+    <div id="choices"></div>
+    <div id="text"></div>
+
+    <div class="nav">
+        <button onclick="goBack()">back</button>
+        <button onclick="resetGame()">home</button>
+    </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="finalPage">
+    <img id="myPhoto" src="dd.jpg.jpeg" 
+    style="width:150px; border-radius:10px; margin-bottom:20px; display:none;">
+
+    <div id="finalText"></div>
+    <button onclick="restart()">restart</button>
+</div>
+
+<script>
+
+let history = [];
+let current = "start";
+
+const scenes = {
+
+start: {
+    text: "choose something.",
+    options: [
+        { label: "bimsalabim", next: "ternak" },
+        { label: "hoaamm", next: "ternik" }
+    ]
+},
+
+ternak: {
+    text: "choose what you want",
+    options: [
+        { label: "parno", next: "parno" },
+        { label: "irfan", next: "irfan" }
+    ]
+},
+
+parno: {
+    text: "HALOO ADEKK, happy birthday yaaa adeekk.\n\n\
+maaf yaa mungkin kalo kamu buka ini, aku telat ucapinnya. aku sengaja mau ucapinnya malem, biar jadi yang terakhir aja.\n\n\
+adek, happy birthday yaa anak baik.\n\n\
+i just wanna say, i'm really really really glad you made it this far.\n\n\
+di umur yang sekarang, i hope u don't feel like you have to rush everything yaa.\n\
+i hope u get to understand yourself a little better what you really want, and what's worth holding on to.\n\n\
+i also hope this year brings you more peace.\n\
+more moments where you feel okay, even without a big reason.\n\n\
+and if things ever get hard,\ni hope you remember that it's okay to not be okay sometimes.\n\
+you don’t have to have everything figured out right now.\n\n\
+once again, happy birthday, adek.\n\
+may this new age bring you not just more years,\nbut more meaning, more growth,\nand more good things than you expect.\n\n\
+enjoy your 17th, kiddos.\n\n\
+i love ya!!!!",
+    options: []
+},
+
+irfan: {
+    text: "adek,\n\n\
+terima kasih banyak yaa.\n\
+udah usahakan banyak hal, untuk adek, untuk orang orang disekitar adek.\n\n\
+adekkk itu sudah keren sekaliii.\n\
+sudah hebat sekaliii.\n\
+akuu selaluu banggaaaa sama adeekk.\n\n\
+maaf yaa adek, \n\
+maaf kalo orang lain masih belum bisa sadar sama semua pencapaian adek.\n\
+maaf kal0 lingkungan sekitar adek belum sadar sama semua yang udah adek lakuin.\n\n\
+tapi aku minta tolong ya??\n\
+tolong semuanya jangan sampe bikin adek jadi ngeraguin diri adek sendiri.\n\n\
+usaha adek itu ga kecil.\n\
+walaupun ga semua orang lihat,\n\
+tapii semua yang sudah adek usahakann itu hebaaaatttt sekaliiii.\n\n\
+adek?\n\
+jangan pernah mikir adek ga cukup ya?\n\
+adek itu cukup.\n\
+selalu cukup.\n\
+lebih dari cukup.\n\n\
+mungkin dunia aja yang belum bisa ngejar sejauh itu buat ngeliat adek.\n\
+maaf yaa adek.\n\n\
+pelan-pelan aja ya, de?\n\
+ga perlu buru buru yaa.\n\
+semuanya dijalanin pelan-pelan ajaaa.\n\n\
+aku harap,\ndi umur 17 tahun ini,\nyang katanya udah mulai dewasa,\n\
+adek bisa lebih ngehargain diri adek sendiri yaa anak baik",
+    options: []
+},
+
+ternik: {
+    text: "choose one.",
+    options: [
+        { label: "mou", next: "mou" },
+        { label: "paskah", next: "paskah" }
+    ]
+},
+
+mou: {
+    text: "haloo adekk,\n\n\
+disini i just want u to know how much ily. i’m really, really glad to have you as my sister.\n\
+dari sekian banyak hal di hidup ini, having you is something i will always be grateful for.\n\
+out of everything, i got you and that means more than u’ll ever realize.\n\n\
+i don’t think you even notice how strong you are.\n\
+how much you’ve been through, how much you’ve held on, how you keep trying even when things don’t feel fair.\n\
+and as your kakak, it hurts a little knowing that not everyone sees that the way i do.\n\n\
+but i see u, adek.\n\
+i really do.\n\
+i see your effort, even the ones you don’t talk about.\n\
+i see the way you try to stay strong, even when you’re tired.\n\
+i see the parts of you that you think are not enough and i wish you could see yourself the way i see you.\n\n\
+bcs for me u are moreee than enough, adek.\n\
+you always have been.\n\n\
+kadanggg aku suka kepikiran, waktu tuh jalan terus ya de?\n\
+pasti banyak banget yang bakalan berubah nantinya yaa?\n\
+tp satu hall yang aku tau pasti,\n\
+no matter how much things change,\n\
+you will always be my adek,\n\
+my anak baik anak manis anak pinter si pesek,\n\
+i will always care about u de.\n\n\
+i may not always say the right words,\n\
+i may not always know how to help,\n\
+but please remember this…\n\
+you will never have to go through things completely alone.\n\
+because i’m here.\n\
+i’ve always been here.\n\n\
+and if there’s one thing i wish for you, it’s this:\n\
+i hope life will be kinder to you this year.\n\
+i hope you feel more seen, more appreciated, and more loved,\n\
+not just by others, but also by yourself.\n\
+because you deserve that, de.\n\
+you really do.\n\n\
+and no matter what happens,\n\
+no matter how hard things get,\n\
+please don’t forget…\n\
+you have me.\n\
+always.\n\n\
+i love you sooooo much, anak baik.",
+    options: []
+},
+
+paskah: {
+    text: "adek, ini mungkin satu hal yang pengen banget aku sampein ke kamu.\n\n\
+de, kejar ya mimpinya? kejar yang jauh. jangan kalah sama omongan orang lain ya de, apalagi omongan orang sekitar adek.\n\
+kejar ya de? mimpi setinggi mungkin. mimpi yang jauh de.\n\n\
+jangan takut jatoh, aku ada di bawah buat nangkep adek kalo adek jatoh!\n\
+jangan nyerah ya sama mimpi adek sendiri.\n\
+perjuangin ya de.\n\
+jangan sampe adek nyesel karena lepasin mimpi adek gitu aja.\n\n\
+semangat yaa anak baik, i love you soo muchhhh",
+    options: [
+  { label: "next", next: "ending" }
+]
+},
+
+ending: {
+    text: "one last thing.",
+    options: [
+        { label: "open", next: "final" }
+    ]
+},
+
+};
+
+function typeText(text) {
+    let i = 0;
+    let el = document.getElementById("text");
+    el.innerHTML = "";
+
+    function typing() {
+        if (i < text.length) {
+            el.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 20);
+        }
+    }
+    typing();
+}
+
+function render(sceneKey) {
+
+    if (sceneKey === "final") {
+        showFinalPage();
+        return;
+    }
+
+    current = sceneKey;
+    let scene = scenes[sceneKey];
+
+    typeText(scene.text);
+
+    let choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = "";
+
+    scene.options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt.label;
+        btn.onclick = () => {
+            history.push(current);
+            render(opt.next);
+        };
+        choicesDiv.appendChild(btn);
+    });
+}
+
+function goBack() {
+    if (history.length > 0) {
+        let prev = history.pop();
+        render(prev);
+    }
+}
+
+function resetGame() {
+    history = [];
+    render("start");
+}
+
+function showFinalPage() {
+    document.getElementById("container").style.display = "none";
+    document.getElementById("finalPage").style.display = "flex";
+
+    let text = "HAPPY BIRTHDAYY ADEEEKKK i LooOoVvEe you SsSsooOo MuuccChH.\n\n\
+thank you for coming into my life yaaa adek!!!\n\n\
+AKUUU, PARNOO, PASKAH, UMAR, AKBAR, MOU, IRFAN, II, NELONG KRUCIL WE LOVEE YOU SOOOO MUCHH";
+
+    typeFinalText(text);
+
+    setTimeout(() => {
+        document.getElementById("myPhoto").style.display = "block";
+    }, 1000);
+}
+
+function typeFinalText(text) {
+    let i = 0;
+    let el = document.getElementById("finalText");
+    el.innerHTML = "";
+
+    function typing() {
+        if (i < text.length) {
+       el.textContent += text.charAt(i);
+            i++;
+            setTimeout(typing, 30);
+        }
+    }
+    typing();
+}
+
+function restart() {
+    document.getElementById("finalPage").style.display = "none";
+    document.getElementById("container").style.display = "block";
+    history = [];
+    render("start");
+}
+
+render("start");
+
+</script>
+
+</body>
+</html>

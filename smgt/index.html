@@ -1,0 +1,92 @@
+from pathlib import Path
+
+html = """<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mini Game Kenes — Dodge!</title>
+<style>
+body { margin:0; background:#0a0a0a; overflow:hidden; }
+#player {
+  position:absolute; bottom:30px; left:50%;
+  width:40px; height:40px;
+  background:#4af;
+  border-radius:8px;
+  transform:translateX(-50%);
+}
+.enemy {
+  position:absolute; top:-40px;
+  width:30px; height:30px;
+  background:#f44;
+  border-radius:50%;
+}
+#score {
+  position:fixed; top:10px; left:10px;
+  color:white; font-size:20px;
+  font-family:Arial;
+}
+#msg {
+  position:fixed; top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  color:white; font-size:28px;
+  font-family:Arial; display:none;
+}
+</style>
+</head>
+<body>
+<div id="player"></div>
+<div id="score">score: 0</div>
+<div id="msg">GAME OVER<br><small>refresh untuk main lagi</small></div>
+
+<script>
+let player = document.getElementById("player");
+let scoreBox = document.getElementById("score");
+let msg = document.getElementById("msg");
+let score = 0;
+let alive = true;
+
+document.onmousemove = (e)=>{
+  player.style.left = e.clientX - 20 + "px";
+};
+
+function spawnEnemy(){
+  if(!alive) return;
+  let enemy = document.createElement("div");
+  enemy.className = "enemy";
+  enemy.style.left = Math.random() * (window.innerWidth - 30) + "px";
+  document.body.appendChild(enemy);
+
+  let fall = setInterval(()=>{
+    if(!alive){
+      clearInterval(fall);
+      enemy.remove();
+      return;
+    }
+    enemy.style.top = (enemy.offsetTop + 5) + "px";
+
+    let p = player.getBoundingClientRect();
+    let eR = enemy.getBoundingClientRect();
+    if(!(eR.right < p.left || eR.left > p.right || eR.bottom < p.top || eR.top > p.bottom)){
+      alive = false;
+      msg.style.display = "block";
+    }
+
+    if(enemy.offsetTop > window.innerHeight){
+      score++;
+      scoreBox.innerHTML = "score: " + score;
+      clearInterval(fall);
+      enemy.remove();
+    }
+  }, 20);
+}
+
+setInterval(spawnEnemy, 600);
+</script>
+</body>
+</html>
+"""
+
+path = "/mnt/data/minigame_dodge_kenes.html"
+Path(path).write_text(html, encoding="utf-8")
+path
+

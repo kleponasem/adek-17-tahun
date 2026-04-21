@@ -1,0 +1,29 @@
+h1 {
+    font-size: 3rem;
+    color: #6a11cb;
+    text-shadow: 2px 2px #fff;
+    animation: textAnimation 2s ease-in-out infinite alternate;
+}
+
+@keyframes textAnimation {
+    0% { color: #6a11cb; transform: translateY(0); }
+    100% { color: #ff6f61; transform: translateY(-10px); }
+}
+
+.button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #fff;
+    background: #ff6f61;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none;
+    animation: buttonHover 2s ease-in-out infinite alternate;
+}
+
+@keyframes buttonHover {
+    0% { background: #ff6f61; }
+    100% { background: #ff3f31; }
+}

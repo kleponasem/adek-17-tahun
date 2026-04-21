@@ -1,0 +1,26 @@
+body {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(45deg, #ffd0e1, #ffb7e3);
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: rgb(255, 255, 255);
+}
+
+#countdown {
+    font-size: 2rem;
+    margin: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: rgb(253, 137, 193);
+    color: rgb(240, 240, 240);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

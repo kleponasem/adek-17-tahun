@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Animal Theme</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('fun-animal-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff6f61;
+            text-shadow: 2px 2px #fff;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: #fff;
+            background: #ff6f61;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #ff3f31;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .animal-image {
+            width: 200px;
+            animation: bounce 2s infinite;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="fun-animal.png" alt="Fun Animal" class="animal-image">
+        <h1>Welcome to the Fun Animal World!</h1>
+        <p>Explore the jungle vibes and enjoy your adventure.</p>
+        <button class="button" onclick="playSound()">Start Now</button>
+    </div>
+
+    <audio id="jungleSound" src="jungle-sounds.mp3"></audio>
+
+    <script>
+        function playSound() {
+            const audio = document.getElementById('jungleSound');
+            audio.play();
+        }
+    </script>
+</body>
+</html>
+

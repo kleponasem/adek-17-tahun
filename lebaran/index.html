@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ucapan Lebaran</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #d4edda;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #155724;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+        .subtext {
+            font-size: 1.2rem;
+            color: #155724;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1.5s;
+        }
+        .ketupat {
+            position: absolute;
+            top: -50px;
+            font-size: 3rem;
+            animation: drop 3s infinite linear;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes drop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(100vh); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="text">Selamat Hari Raya Idul Fitri!</div>
+    <div class="subtext">Mohon maaf lahir dan batin</div>
+    <div class="ketupat">🏮</div>
+</body>
+</html>
